@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.75rem;
+  --background: 0 0% 100%;
+  --foreground: 145 60% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 145 60% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 145 60% 10%;
+  --primary: 145 63% 20%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 145 10% 96%;
+  --secondary-foreground: 145 60% 10%;
+  --muted: 145 10% 96%;
+  --muted-foreground: 145 10% 45%;
+  --accent: 145 10% 96%;
+  --accent-foreground: 145 60% 10%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 145 15% 90%;
+  --input: 145 15% 90%;
+  --ring: 145 63% 20%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 145 60% 10%;
+  --sidebar-primary: 145 63% 20%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 145 10% 96%;
+  --sidebar-accent-foreground: 145 60% 10%;
+  --sidebar-border: 145 15% 90%;
+  --sidebar-ring: 145 63% 20%;
+}
+
+.dark {
+  --background: 145 60% 4%;
+  --foreground: 0 0% 100%;
+  --card: 145 50% 6%;
+  --card-foreground: 0 0% 100%;
+  --popover: 145 50% 6%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 145 60% 45%;
+  --primary-foreground: 145 60% 4%;
+  --secondary: 145 20% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 145 20% 12%;
+  --muted-foreground: 145 10% 60%;
+  --accent: 145 20% 12%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 145 20% 18%;
+  --input: 145 20% 18%;
+  --ring: 145 60% 45%;
+  --sidebar-background: 145 50% 6%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 145 60% 45%;
+  --sidebar-primary-foreground: 145 60% 4%;
+  --sidebar-accent: 145 20% 12%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 145 20% 18%;
+  --sidebar-ring: 145 60% 45%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-arabic antialiased;
+    direction: rtl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .rtl-grid {
+    direction: rtl;
+  }
+  
+  .ltr-grid {
+    direction: ltr;
+  }
+}
+
+/* Custom scrollbar for RTL */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Selection color */
+::selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+}
